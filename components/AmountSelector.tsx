@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react';
 import './AmountSelector.css';
+import { parseAmount } from '@/utils/parseAmount';
 
 interface AmountSelectorProps {
     initialValue?: string | number;                             // (OPT) the initial value that the selector should show
     initialValueLoader?: () => Promise<string | number>;        // (OPT) loads the initial value asynchronously
-    onAmountChange?: (amount: string) => void;                  // (OPT) called when the amount changes
+    onAmountChange?: (amount: number) => void;                  // (OPT) called when the amount changes
 }
 
 /**
@@ -35,14 +36,14 @@ export default function AmountSelector(props: AmountSelectorProps) {
      */
     const updateAmount = (event: React.ChangeEvent<HTMLInputElement>) => {
 
-        const isNumber = /^[0-9]+((\,|\.)([0-9])*)?$/.test(event.target.value);
+        const parsed = parseAmount(event.target.value);
 
-        if (isNumber) {
+        if (parsed !== undefined) {
             const newAmount = event.target.value.replace(',', '.');
             setAmount(newAmount);
 
             // Callback, if any
-            if (props.onAmountChange) props.onAmountChange(newAmount);
+            if (props.onAmountChange) props.onAmountChange(parsed);
         }
         else setAmount('');
     }
