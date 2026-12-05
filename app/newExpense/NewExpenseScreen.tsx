@@ -41,7 +41,7 @@ export default function NewExpenseScreen() {
   const [currency, setCurrency] = useState<string>('DKK');                  // ISO currency code
   const [category, setCategory] = useState<string>('VARIE');                // Category code
   const [payment, setPayment] = useState<boolean>(true);                    // If false, it's an income
-  const [amount, setAmount] = useState<string | undefined>();               // Amount typed by the user (a string, as emitted by AmountSelector)
+  const [amount, setAmount] = useState<number | undefined>();               // Amount typed by the user
   const [description, setDescription] = useState<string | undefined>();     // Description typed by the user
   const [monthly, setMonthly] = useState<boolean | undefined>();            // Recurring monthly (payments only)
 
@@ -60,7 +60,7 @@ export default function NewExpenseScreen() {
   const saveExpense = async () => {
 
     const expense: ExpenseInput = {
-      amount: amount as unknown as number,   // sent as emitted by AmountSelector (legacy behaviour)
+      amount: amount as number,
       date: date,
       category: category,
       description: description as string,
@@ -85,7 +85,7 @@ export default function NewExpenseScreen() {
   const saveIncome = async () => {
 
     const income: IncomeInput = {
-      amount: parseFloat(String(amount)),
+      amount: amount as number,
       date: date,
       description: description as string,
       currency: currency,
@@ -170,7 +170,7 @@ export default function NewExpenseScreen() {
           <DateSelector initialValue={moment(date, "YYYYMMDD")} onDateChange={(d: moment.Moment) => setDate(moment(d).format('YYYYMMDD'))} />
         </div>
         <div className="amountContainer">
-          <AmountSelector initialValue={0} onAmountChange={(a: string) => setAmount(a)} />
+          <AmountSelector initialValue={0} onAmountChange={(a: number) => setAmount(a)} />
         </div>
         <div className="currencyContainer">
           <CurrencySwitcher default="EUR" onCurrencyChange={(c: string) => setCurrency(c)} />

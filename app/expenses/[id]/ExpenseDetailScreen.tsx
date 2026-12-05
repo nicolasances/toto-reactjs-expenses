@@ -115,7 +115,7 @@ export default function ExpenseDetailScreen() {
                 </div>
                 <div className="amountContainer">
                     <AmountSelector initialValueLoader={async () => transaction.amount}
-                        onAmountChange={(amt: string) => update({ amount: amt as unknown as number })}
+                        onAmountChange={(amt: number) => update({ amount: amt })}
                     />
                 </div>
                 <div className="currencyContainer">

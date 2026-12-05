@@ -46,6 +46,8 @@ All calls go to `toto-ms-expenses` (the `expensesV2` endpoint).
 
 Incomes are tagged as incomes in the client (`income: true`) and merged with the expenses. Amounts are shown in the currency of each item, with no conversion.
 
+Amounts are numbers. `AmountSelector` emits a `number` (a typed `24,5` becomes `24.5`), so expenses created or edited from the app are sent to the backend with a numeric `amount` (#31). Records created earlier may still hold string amounts (migration tracked in nicolasances/toto-ms-expenses#25).
+
 ## Edge cases & errors
 - **Loading**: the list is empty until both calls have returned. There is no loader.
 - **No expenses and no incomes**: the list is empty, there is no empty-state message.
